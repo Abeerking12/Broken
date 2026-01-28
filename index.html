@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Broken Videos Hub | Latest Leaks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #0f0f0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #1a1a1a;
+            padding: 15px 20px;
+            border-bottom: 2px solid #ff4757;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .logo {
+            color: #ff4757;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #fff;
+        }
+
+        /* Navigation */
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        nav ul li a {
+            color: #e0e0e0;
+            text-decoration: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            background-color: #2a2a2a;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #ff4757;
+            color: white;
+        }
+
+        /* Banner Section */
+        .banner {
+            background: linear-gradient(to right, #1a1a1a, #2a2a2a);
+            padding: 15px;
+            text-align: center;
+            margin: 15px auto;
+            border-radius: 8px;
+            max-width: 95%;
+            border-left: 5px solid #ff4757;
+        }
+
+        .banner h2 {
+            color: #ff4757;
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+
+        .banner p {
+            font-size: 14px;
+            margin-bottom: 10px;
+            color: #ccc;
+        }
+
+        .banner-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .banner-btn:hover {
+            background-color: #ff2e43;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            color: #ff4757;
+            margin: 25px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #333;
+            font-size: 22px;
+        }
+
+        /* Video Grid */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .video-card {
+            background-color: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.2);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .video-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px;
+            text-align: center;
+        }
+
+        .video-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+
+        .video-btn:hover {
+            background-color: #ff2e43;
+        }
+
+        .video-info {
+            padding: 15px;
+        }
+
+        .video-info h3 {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 8px;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .video-info p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Floating Social Buttons */
+        .floating-buttons {
+            position: fixed;
+            right: 20px;
+            bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .floating-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            background-color: #ff2e43;
+        }
+
+        .telegram-btn {
+            background-color: #0088cc;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            padding: 20px;
+            text-align: center;
+            margin-top: 40px;
+            border-top: 2px solid #333;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #ff4757;
+        }
+
+        .copyright {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            nav ul {
+                gap: 10px;
+            }
+
+            nav ul li a {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .floating-buttons {
+                right: 10px;
+                bottom: 70px;
+            }
+
+            .floating-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 24px;
+            }
+
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .banner h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo-container">
+            <h1 class="logo">Desi<span>Leaks</span></h1>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="active">All Latest Videos</a></li>
+                <li><a href="#">Popular Videos</a></li>
+                <li><a href="#">All Paki Leaks</a></li>
+                <li><a href="#">All Indian Leaks</a></li>
+                <li><a href="#">Desi Videos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner Section -->
+    <div class="container">
+        <div class="banner">
+            <h2>BROKEN VIDS LEAKS</h2>
+            <p>Watch the latest and most popular Pak leaked videos in HD quality</p>
+            <a href="#" class="banner-btn">JOIN TELEGRAM FOR MORE</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Paki Leaks Section -->
+        <h2 class="section-title">Pakistani Leaks</h2>
+        <div class="video-grid">
+            <!-- Video Card 1 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://i.ibb.co/Kc4q4dJC/m-Do6-BGs4-JS4-HD.jpg" alt="Paki Leak 1">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://drive.google.com/drive/folders/1eViYlEqcxep7KI81LSW0QlWTWaI-KJjK')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Aleena Amir Pakistani Leaked Video 2026</h3>
+                    <p>HD Quality | 53 Sec</p>
+                </div>
+            </div>
+
+            <!-- Video Card 2 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://i.ibb.co/5qf5HPf/IMG-20260128-003652-900.jpg" alt="Paki Leak 2">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://drive.google.com/drive/folders/1Kg5DNbQ0tosxkiNrgLnt2eWkebiLNBx_')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Marvi Chaudhary Leaked Video Latest</h3>
+                    <p>HD Quality | 3 min.27 Sec</p>
+                </div>
+            </div>
+
+            <!-- Video Card 3 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://i.ibb.co/ccWPs7kn/IMG-20260128-163443-676.jpg" alt="Paki Leak 3">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://drive.google.com/drive/folders/1c9BzusTJ3QQrR2uM1IISClldOiWvZjdX')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Ashi Azeem Pakistani TikToker Leaked Video</h3>
+                    <p>HD Quality | 7 min 50 Sec</p>
+                </div>
+            </div>
+
+            <!-- Video Card 4 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://via.placeholder.com/300x180/333/ff4757?text=Paki+Leak+4" alt="Paki Leak 4">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://example.com/video4')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Private Pakistani Leaked Content</h3>
+                    <p>HD Quality | 25 min</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Indian Leaks Section -->
+        <h2 class="section-title">Indian Leaks</h2>
+        <div class="video-grid">
+            <!-- Video Card 1 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://via.placeholder.com/300x180/333/0088cc?text=Indian+Leak+1" alt="Indian Leak 1">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://example.com/video5')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Latest Indian Actress Leaked Video</h3>
+                    <p>HD Quality | 20 min</p>
+                </div>
+            </div>
+
+            <!-- Video Card 2 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://via.placeholder.com/300x180/333/0088cc?text=Indian+Leak+2" alt="Indian Leak 2">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://example.com/video6')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Indian Model Private Video Leaked</h3>
+                    <p>HD Quality | 16 min</p>
+                </div>
+            </div>
+
+            <!-- Video Card 3 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://via.placeholder.com/300x180/333/0088cc?text=Indian+Leak+3" alt="Indian Leak 3">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://example.com/video7')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Hot Indian TikToker Leaked Scene</h3>
+                    <p>HD Quality | 24 min</p>
+                </div>
+            </div>
+
+            <!-- Video Card 4 -->
+            <div class="video-card">
+                <div class="video-thumbnail">
+                    <img src="https://via.placeholder.com/300x180/333/0088cc?text=Indian+Leak+4" alt="Indian Leak 4">
+                    <div class="video-overlay">
+                        <button class="video-btn" onclick="openLink('https://example.com/video8')">SEE NOW</button>
+                    </div>
+                </div>
+                <div class="video-info">
+                    <h3>Exclusive Indian Leaked Content 2025</h3>
+                    <p>HD Quality | 19 min</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Social Buttons -->
+    <div class="floating-buttons">
+        <button class="floating-btn telegram-btn" onclick="openLink('https://t.me/yourchannel')">
+            <i class="fab fa-telegram"></i>
+        </button>
+        <button class="floating-btn whatsapp-btn" onclick="openLink('https://wa.me/yournumber')">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <button class="floating-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">Latest Videos</a>
+            <a href="#">Popular Videos</a>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+        </div>
+        <p class="copyright">© 2025 Broken-Desi | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        // Function to open links when clicking on video buttons
+        function openLink(url) {
+            window.open(url, '_blank');
+        }
+
+        // Add active class to navigation links on click
+        document.querySelectorAll('nav ul li a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('nav ul li a').forEach(item => {
+                    item.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+
+        // Banner button click
+        document.querySelector('.banner-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            openLink('https://t.me/yourchannel');
+        });
+    </script>
+</body>
+</html>
